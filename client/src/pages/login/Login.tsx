@@ -1,11 +1,41 @@
-import { Container } from "react-bootstrap";
+import { Alert, Button, Card, Container, Form } from "react-bootstrap";
+import { useForm } from "react-hook-form";
+import { Link, useLocation, useNavigate } from "react-router";
+import { useHttp } from "../../hooks/http.hook";
+import type { ILoginForm } from "../../types/auth.types";
 
 const Login = () => {
-  return ( 
-    <Container>
-      Login
+  const { register, handleSubmit, formState: { isSubmitting } } = useForm<ILoginForm>();
+  const { request, error } = useHttp();
+  const navigate = useNavigate();
+  const message = useLocation().state?.message; // Note: почему сюда перекинули
+
+  const onSubmit = async (data: ILoginForm) => {
+    try {
+      await request("/api/auth/login", "POST", data);
+      navigate("/users");
+    } catch {
+      console.log(error)
+    }
+  };
+
+  return (
+    <Container className="min-vh-100 d-flex align-items-center py-5">
+      <Card className="w-100 mx-auto shadow-sm" style={{ maxWidth: 380 }}>
+        <Card.Body className="p-4">
+          <h2 className="h4 mb-4">Sign in</h2>
+          {message && !error && <Alert variant="warning">{message}</Alert>}
+          {error && <Alert variant="danger">{error}</Alert>}
+          <Form onSubmit={handleSubmit(onSubmit)}>
+            <Form.Control className="mb-3" type="email" placeholder="E-mail" required {...register("email")} />
+            <Form.Control className="mb-3" type="password" placeholder="Password" required {...register("password")} />
+            <Button type="submit" className="w-100" disabled={isSubmitting}>Sign in</Button>
+          </Form>
+          <p className="mt-3">No account? <Link to="/register">Sign up</Link></p>
+        </Card.Body>
+      </Card>
     </Container>
   );
-}
- 
+};
+
 export default Login;

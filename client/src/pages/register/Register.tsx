@@ -1,18 +1,21 @@
 import { Button, Card, Container, Form } from "react-bootstrap";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useHttp } from "../../hooks/http.hook";
-
-type RegisterForm = { name: string; email: string; password: string }
+import type { IRegisterForm } from "../../types/auth.types";
 
 const Register = () => {
-  const {handleSubmit, register, reset, formState: {errors, isSubmitting}} = useForm<RegisterForm>();
-  const {request} = useHttp();
+  const {handleSubmit, register, formState: {errors, isSubmitting}} = useForm<IRegisterForm>();
+  const {request, error} = useHttp();
+  const navigate = useNavigate();
 
-  const onSubmit = async (data: RegisterForm) => {
-    const user = await request("/api/users", 'POST', data);
-    console.log(user)
-    reset();
+  const onSubmit = async (data: IRegisterForm) => {
+    try {
+      await request("/api/auth/register", "POST", data);
+      navigate("/users");
+    } catch {
+      console.log(error);
+    }
   }
 
   return ( 
