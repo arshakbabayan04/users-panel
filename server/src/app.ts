@@ -50,6 +50,9 @@ app.delete('/api/users/:id', withPrisma, async c => {
   return c.json({message: 'User deleted'})
 })
 
+app.onError((err, c) => {
+  console.error(err)
+  return c.json({ error: 'Internal Server Error' }, 500)
+})
 
-//cmy63mzyt00009gvqxyjw284t
 export default app
