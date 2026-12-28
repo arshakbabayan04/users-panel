@@ -12,7 +12,7 @@ const Register = () => {
   const onSubmit = async (data: IRegisterForm) => {
     try {
       await request("/api/auth/register", "POST", data);
-      navigate("/users");
+      navigate("/login");
     } catch {
       console.log(error);
     }
