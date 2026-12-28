@@ -8,3 +8,13 @@ export interface ILoginForm {
   email: string;
   password: string;
 }
+
+export interface ILoginResponse {
+  message: string;
+  token: string;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+  };
+}

@@ -3,6 +3,7 @@ import { Prisma, type PrismaClient } from "../generated/prisma/client.js"
 import withPrisma from "../lib/prisma.js"
 import bcrypt from 'bcrypt'
 import { generateToken } from "../lib/jwt.js"
+import authMiddleware from "../middleware/auth.middleware.js"
 
 type ContextWithPrisma = {
   Variables: {
@@ -149,6 +150,25 @@ authRoutes.post("/login", withPrisma, async (c) => {
       email: user.email,
     },
   });
+});
+
+authRoutes.get("/me", withPrisma, authMiddleware, async (c) => {
+  const prisma = c.get("prisma");
+  const userId = c.get('userId');
+  if (!userId) {
+    return c.json({ message: "Unauthorized" }, 401);
+  }
+
+  const user = await prisma.user.findUnique({
+    where: {
+      id: userId
+    },
+    omit: {
+      passwordHash: true
+    }
+  });
+  
+  return c.json(user);
 });
 
 export default authRoutes;

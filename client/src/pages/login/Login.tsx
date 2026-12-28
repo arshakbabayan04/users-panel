@@ -2,7 +2,7 @@ import { Alert, Button, Card, Container, Form } from "react-bootstrap";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useHttp } from "../../hooks/http.hook";
-import type { ILoginForm } from "../../types/auth.types";
+import type { ILoginForm, ILoginResponse } from "../../types/auth.types";
 
 const Login = () => {
   const { register, handleSubmit, formState: { isSubmitting } } = useForm<ILoginForm>();
@@ -12,7 +12,8 @@ const Login = () => {
 
   const onSubmit = async (data: ILoginForm) => {
     try {
-      await request("/api/auth/login", "POST", data);
+      const res = await request<ILoginResponse>("/api/auth/login", "POST", data);
+      localStorage.setItem("token", res.token);
       navigate("/users");
     } catch {
       console.log(error)

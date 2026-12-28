@@ -25,7 +25,10 @@ export const useHttp = () => {
     try {
       setError(null);
 
-      const response = await fetch(url, { method, body: body === undefined ? undefined : JSON.stringify(body), headers });
+      const token = localStorage.getItem("token");
+
+      const requestHeaders = {...headers, ...(token && { Authorization: `Bearer ${token}` })}
+      const response = await fetch(url, { method, body: body === undefined ? undefined : JSON.stringify(body), headers: requestHeaders });
 
       if (!response.ok) {
         const payload = await response.json().catch(() => null);

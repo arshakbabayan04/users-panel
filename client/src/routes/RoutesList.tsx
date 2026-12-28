@@ -1,6 +1,7 @@
 import { Navigate, Route, BrowserRouter as Router, Routes} from "react-router";
 import { routes } from "./list";
 import PrivateRoute from "../components/PrivateRoute";
+import PublicRoute from "../components/PublicRoute";
 
 const RoutesList = () => {
   return ( 
@@ -10,7 +11,7 @@ const RoutesList = () => {
           <Route 
             key={route.path}
             path={route.path}
-            element={route.isPrivate ? <PrivateRoute>{route.element}</PrivateRoute> : route.element}
+            element={route.isPrivate ? <PrivateRoute>{route.element}</PrivateRoute> : <PublicRoute>{route.element}</PublicRoute>}
           />
         ))}
         <Route path="*" element={<Navigate to="/login" replace />} />
