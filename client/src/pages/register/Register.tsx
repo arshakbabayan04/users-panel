@@ -6,12 +6,13 @@ import { useHttp } from "../../hooks/http.hook";
 type RegisterForm = { name: string; email: string; password: string }
 
 const Register = () => {
-  const {handleSubmit, register, formState: {errors, isSubmitting}} = useForm<RegisterForm>();
+  const {handleSubmit, register, reset, formState: {errors, isSubmitting}} = useForm<RegisterForm>();
   const {request} = useHttp();
 
   const onSubmit = async (data: RegisterForm) => {
-    const res = request("/api/users", 'POST', data);
-    console.log(res)
+    const user = await request("/api/users", 'POST', data);
+    console.log(user)
+    reset();
   }
 
   return ( 
