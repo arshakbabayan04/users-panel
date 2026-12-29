@@ -23,8 +23,6 @@ export const useHttp = () => {
     setLoading(true);
 
     try {
-      setError(null);
-
       const token = localStorage.getItem("token");
 
       const requestHeaders = {...headers, ...(token && { Authorization: `Bearer ${token}` })}
@@ -32,7 +30,12 @@ export const useHttp = () => {
 
       if (!response.ok) {
         const payload = await response.json().catch(() => null);
-        throw new HttpError(response.status, payload?.error ?? "Request failed");
+
+        if (response.status === 401 && url !== "/api/auth/login") {
+          localStorage.removeItem("token");
+          window.location.href = "/login";
+        }
+        throw new HttpError(response.status, payload?.message ?? "Request failed");
       }
 
       if (response.status === 204) return undefined as T;

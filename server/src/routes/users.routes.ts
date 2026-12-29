@@ -10,7 +10,7 @@ usersRoutes.get("/", withPrisma, authMiddleware, async (c) => {
   const prisma = c.get("prisma");
 
   const users = await prisma.user.findMany({
-    omit: {passwordHash: true},
+    omit: {passwordHash: true, emailVerificationTokenHash: true, emailVerificationExpiresAt: true},
     orderBy: {
       lastLoginAt: "desc",
     }

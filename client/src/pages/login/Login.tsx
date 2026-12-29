@@ -1,12 +1,13 @@
 import { Alert, Button, Card, Container, Form } from "react-bootstrap";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router";
-import { useHttp } from "../../hooks/http.hook";
+import { HttpError, useHttp } from "../../hooks/http.hook";
 import type { ILoginForm, ILoginResponse } from "../../types/auth.types";
 
 const Login = () => {
   const { register, handleSubmit, formState: { isSubmitting } } = useForm<ILoginForm>();
   const { request, error } = useHttp();
+  console.log("LOGIN RENDER", error);
   const navigate = useNavigate();
   const message = useLocation().state?.message; // Note: почему сюда перекинули
 
@@ -15,8 +16,10 @@ const Login = () => {
       const res = await request<ILoginResponse>("/api/auth/login", "POST", data);
       localStorage.setItem("token", res.token);
       navigate("/users");
-    } catch {
-      console.log(error)
+    } catch (e) {
+      if (e instanceof HttpError) {
+        console.log(e.message);
+      }
     }
   };
 
