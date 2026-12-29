@@ -9,10 +9,20 @@ type Props = {
   selectedUsersIds: string[];
   handleBlock: () => Promise<void>;
   handleUnBlock: () => Promise<void>;
+  handleDelete: () => Promise<void>;
+  handleDeleteUnverified: () => Promise<void>;
   setSelectedUsersIds: TSetState<string[]>;
 };
 
-const UsersTable = ({users, setSelectedUsersIds, selectedUsersIds, handleBlock, handleUnBlock}: Props) => {
+const UsersTable = ({
+  users, 
+  setSelectedUsersIds, 
+  selectedUsersIds, 
+  handleBlock, 
+  handleUnBlock, 
+  handleDelete,
+  handleDeleteUnverified
+  }: Props) => {
 
   const handleCheckAll = () => {
     setSelectedUsersIds((prevIds) => {
@@ -25,8 +35,13 @@ const UsersTable = ({users, setSelectedUsersIds, selectedUsersIds, handleBlock, 
 
   return (
     <Container className="min-vh-100 d-flex align-items-center py-5">
-      <Card className="w-100 mx-auto shadow-sm">
-          <UsersToolBar handleBlock={handleBlock} handleUnBlock={handleUnBlock}/>
+      <Card className="w-100 mx-auto shadow-sm overflow-hidden">
+          <UsersToolBar 
+            handleBlock={handleBlock} 
+            handleUnBlock={handleUnBlock} 
+            handleDelete={handleDelete}
+            handleDeleteUnverified={handleDeleteUnverified}
+          />
         <Card.Body className="p-4">
           <div className="table-responsive">
             <table className="table">

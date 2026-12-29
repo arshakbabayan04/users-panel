@@ -7,7 +7,7 @@ import { useUsers } from "../../hooks/useUsers";
 const UsersList = () => {
   const [users, setUsers] = useState<IUser[]>([]);
   const [selectedUsersIds, setSelectedUsersIds] = useState<string[]>([]);
-  const {getUsers, blockUsers, unBlockUsers} = useUsers()
+  const {getUsers, blockUsers, unBlockUsers, deleteUsers, deleteUnverified} = useUsers()
 
   const handleBlock = async () => {
     await blockUsers(selectedUsersIds);
@@ -17,6 +17,18 @@ const UsersList = () => {
 
   const handleUnBlock = async () => {
     await unBlockUsers(selectedUsersIds);
+    const data = await getUsers();
+    setUsers(data);
+  };
+
+  const handleDelete = async () => {
+    await deleteUsers(selectedUsersIds);
+    const data = await getUsers();
+    setUsers(data);
+  };
+
+  const handleDeleteUnverified = async () => {
+    await deleteUnverified();
     const data = await getUsers();
     setUsers(data);
   };
@@ -38,6 +50,8 @@ const UsersList = () => {
         selectedUsersIds={selectedUsersIds}
         handleBlock={handleBlock}
         handleUnBlock={handleUnBlock}
+        handleDelete={handleDelete}
+        handleDeleteUnverified={handleDeleteUnverified}
       />
     </Container>
   );

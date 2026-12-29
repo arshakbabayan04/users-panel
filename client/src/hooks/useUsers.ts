@@ -10,6 +10,18 @@ export const useUsers = () => {
 
   const unBlockUsers = (userIds: string[]) => request('/api/users/unblock', 'PATCH', {userIds});
 
+  const deleteUsers = (userIds: string[]) => request('/api/users/delete', 'DELETE', {userIds});
+
+  const deleteUnverified = () => request('/api/users/delete-unverified', 'DELETE');
+
   
-  return {getUsers, blockUsers, unBlockUsers, loading, error};
+  return {
+    getUsers, 
+    blockUsers, 
+    unBlockUsers, 
+    deleteUsers, 
+    deleteUnverified,
+    loading, 
+    error
+  };
 }

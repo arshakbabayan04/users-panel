@@ -1,6 +1,7 @@
 import type { ChangeEvent } from "react";
 import type { TSetState } from "../types/user.types";
 import type { IUser } from "../types/user.types";
+import formatDate from "../utils/formateDate";
 
 type Props = {
   user: IUser
@@ -38,7 +39,7 @@ const UsersTableItem = ({user, setSelectedUsersIds, selectedUsersIds}: Props) =>
       <td>{user.username}</td>
       <td>{user.email}</td>
       <td>{status}</td>
-      <td>{user.lastLoginAt}</td>
+      <td>{formatDate(user.lastLoginAt)}</td>
     </tr>
   );
 }

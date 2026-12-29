@@ -1,15 +1,13 @@
 import { Alert, Button, Card, Container, Form } from "react-bootstrap";
 import { useForm } from "react-hook-form";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { HttpError, useHttp } from "../../hooks/http.hook";
 import type { ILoginForm, ILoginResponse } from "../../types/auth.types";
 
 const Login = () => {
   const { register, handleSubmit, formState: { isSubmitting } } = useForm<ILoginForm>();
   const { request, error } = useHttp();
-  console.log("LOGIN RENDER", error);
   const navigate = useNavigate();
-  const message = useLocation().state?.message; // Note: почему сюда перекинули
 
   const onSubmit = async (data: ILoginForm) => {
     try {
@@ -28,7 +26,6 @@ const Login = () => {
       <Card className="w-100 mx-auto shadow-sm" style={{ maxWidth: 380 }}>
         <Card.Body className="p-4">
           <h2 className="h4 mb-4">Sign in</h2>
-          {message && !error && <Alert variant="warning">{message}</Alert>}
           {error && <Alert variant="danger">{error}</Alert>}
           <Form onSubmit={handleSubmit(onSubmit)}>
             <Form.Control className="mb-3" type="email" placeholder="E-mail" required {...register("email")} />

@@ -1,0 +1,29 @@
+.toolbar-tooltip {
+  position: relative;
+}
+
+.toolbar-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: #212529;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.toolbar-tooltip:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
