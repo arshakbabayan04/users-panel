@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import authRoutes from './routes/auth.routes.js'
 import usersRoutes from './routes/users.routes.js'
 import type { AppEnv } from './types/app-env.js'
+import 'dotenv/config';
 
 const app = new Hono<AppEnv>()
 

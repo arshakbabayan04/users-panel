@@ -4,6 +4,8 @@ import withPrisma from "../lib/prisma.js"
 import bcrypt from 'bcrypt'
 import { generateToken } from "../lib/jwt.js"
 import authMiddleware from "../middleware/auth.middleware.js"
+import crypto from "node:crypto"
+import { sendVerificationEmail } from "../lib/email.js"
 
 type ContextWithPrisma = {
   Variables: {
@@ -44,6 +46,13 @@ authRoutes.post("/register", withPrisma, async (c) => {
     );
   }
 
+  const verificationToken = crypto.randomBytes(32).toString("hex");
+  const verificationTokenHash = crypto
+  .createHash("sha256")
+  .update(verificationToken)
+  .digest("hex");
+  const emailVerificationExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000)
+
   const passwordHash = await bcrypt.hash(password, 12);
 
   try {
@@ -52,8 +61,14 @@ authRoutes.post("/register", withPrisma, async (c) => {
         username: name.trim(),
         email: normalizedEmail,
         passwordHash,
+        emailVerificationTokenHash: verificationTokenHash,
+        emailVerificationExpiresAt,
       },
     });
+
+    const verificationUrl = `${process.env.BACKEND_URL}/api/auth/verify-email?token=${verificationToken}`;
+
+    await sendVerificationEmail(normalizedEmail, verificationUrl);
 
     return c.json({
       message: "Registration successful",
@@ -169,6 +184,47 @@ authRoutes.get("/me", withPrisma, authMiddleware, async (c) => {
   });
   
   return c.json(user);
+});
+
+authRoutes.get("/verify-email", withPrisma, async (c) => {
+  const prisma = c.get("prisma");
+  const token = c.req.query("token");
+
+  if (!token) {
+    return c.json({ message: "Token is required" }, 400);
+  }
+
+  const verificationTokenHash = crypto
+  .createHash("sha256")
+  .update(token)
+  .digest("hex");
+
+  const user = await prisma.user.findFirst({
+    where: {
+      emailVerificationTokenHash: verificationTokenHash
+    }
+  });
+
+  if (!user) {
+    return c.json({ message: "Invalid verification token" }, 400);
+  }
+
+  if (!user.emailVerificationExpiresAt || user.emailVerificationExpiresAt < new Date()) {
+    return c.json({ message: "Invalid or expired verification token" }, 400);
+  }
+
+  await prisma.user.update({
+    where: {
+      id: user.id
+    },
+    data: {
+      verifiedAt: new Date(),
+      emailVerificationTokenHash: null,
+      emailVerificationExpiresAt: null
+    }
+  });
+
+  return c.redirect(`${process.env.FRONTEND_URL}/login?verified=true`);
 });
 
 export default authRoutes;
