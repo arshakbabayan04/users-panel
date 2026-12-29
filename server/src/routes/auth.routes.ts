@@ -68,10 +68,19 @@ authRoutes.post("/register", withPrisma, async (c) => {
 
     const verificationUrl = `${process.env.BACKEND_URL}/api/auth/verify-email?token=${verificationToken}`;
 
-    await sendVerificationEmail(normalizedEmail, verificationUrl);
+    let emailSent = true;
+
+    try {
+      await sendVerificationEmail(normalizedEmail, verificationUrl);
+    } catch (error) {
+      emailSent = false;
+      console.error("Email sending failed:", error);
+    }
 
     return c.json({
-      message: "Registration successful",
+      message: emailSent
+      ? "Registration successful. Check your email."
+      : "Registration successful, but verification email could not be sent.",
       user: {
         id: user.id,
         name: user.username,
