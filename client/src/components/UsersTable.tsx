@@ -34,13 +34,20 @@ const UsersTable = ({
   }
 
   return (
-    <Container className="min-vh-100 d-flex align-items-center py-5">
-      <Card className="w-100 mx-auto shadow-sm overflow-hidden">
+    <Container className="min-vh-100 d-flex flex-column align-items-start justify-content-center py-5">
+      <div className="text-start mb-4">
+        <h2 className="fw-semibold mb-1">Users Panel</h2>
+        <p className="text-secondary mb-0">
+          Manage users and account statuses
+        </p>
+      </div>
+      <Card className="w-100 mx-auto shadow-sm overflow-hidden border-0">
           <UsersToolBar 
             handleBlock={handleBlock} 
             handleUnBlock={handleUnBlock} 
             handleDelete={handleDelete}
             handleDeleteUnverified={handleDeleteUnverified}
+            selectedUsersIds={selectedUsersIds}
           />
         <Card.Body className="p-4">
           <div className="table-responsive">

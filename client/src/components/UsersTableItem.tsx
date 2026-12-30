@@ -2,6 +2,7 @@ import type { ChangeEvent } from "react";
 import type { TSetState } from "../types/user.types";
 import type { IUser } from "../types/user.types";
 import formatDate from "../utils/formateDate";
+import { Badge } from "react-bootstrap";
 
 type Props = {
   user: IUser
@@ -38,7 +39,20 @@ const UsersTableItem = ({user, setSelectedUsersIds, selectedUsersIds}: Props) =>
       </th>
       <td>{user.username}</td>
       <td>{user.email}</td>
-      <td>{status}</td>
+      <td>
+        <Badge
+          bg={
+            user.isBlocked
+              ? "danger"
+              : !user.verifiedAt
+                ? "warning"
+                : "success"
+          }
+          className="fw-medium"
+        >
+          {status}
+        </Badge>
+      </td>
       <td>{formatDate(user.lastLoginAt)}</td>
     </tr>
   );

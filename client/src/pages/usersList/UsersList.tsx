@@ -10,27 +10,35 @@ const UsersList = () => {
   const {getUsers, blockUsers, unBlockUsers, deleteUsers, deleteUnverified} = useUsers()
 
   const handleBlock = async () => {
+    if (!selectedUsersIds.length) return;
     await blockUsers(selectedUsersIds);
     const data = await getUsers();
     setUsers(data);
+    setSelectedUsersIds([]);
   };
 
   const handleUnBlock = async () => {
+    if (!selectedUsersIds.length) return;
     await unBlockUsers(selectedUsersIds);
     const data = await getUsers();
     setUsers(data);
+    setSelectedUsersIds([]);
   };
 
   const handleDelete = async () => {
+    if (!selectedUsersIds.length) return;
     await deleteUsers(selectedUsersIds);
     const data = await getUsers();
     setUsers(data);
+    setSelectedUsersIds([]);
   };
 
   const handleDeleteUnverified = async () => {
+    if (!selectedUsersIds.length) return;
     await deleteUnverified();
     const data = await getUsers();
     setUsers(data);
+    setSelectedUsersIds([]);
   };
 
   useEffect(() => {
