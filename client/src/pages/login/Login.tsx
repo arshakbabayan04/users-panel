@@ -36,7 +36,7 @@ const Login = () => {
                 pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid e-mail" },
               })} />
             {errors.email && <p className="text-danger small mt-1 mb-2">{errors.email.message}</p>}
-            <Form.Control className={`py-2 ${!errors.email && 'mb-3'}`} type="password" placeholder="Password" isInvalid={!!errors.email} required {...register("password", {required: "Password is required"})} />
+            <Form.Control className={`py-2 ${!errors.password && 'mb-3'}`} type="password" placeholder="Password" isInvalid={!!errors.email} required {...register("password", {required: "Password is required"})} />
             {errors.password && <p className="text-danger small mt-1 mb-2">{errors.password.message}</p>}
             {loading ? (
               <div className="spinner-border text-primary" role="status">
