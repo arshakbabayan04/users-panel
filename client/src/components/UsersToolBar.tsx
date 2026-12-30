@@ -64,7 +64,6 @@ const UsersToolBar = ({
         variant="outline-danger"
         className="px-2 toolbar-tooltip" 
         data-tooltip="Delete unverified users" 
-        disabled={isSelectionEmpty}
         title="Delete unverified users"
         onClick={handleDeleteUnverified}  
       >

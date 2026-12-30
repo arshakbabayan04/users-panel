@@ -34,7 +34,6 @@ const UsersList = () => {
   };
 
   const handleDeleteUnverified = async () => {
-    if (!selectedUsersIds.length) return;
     await deleteUnverified();
     const data = await getUsers();
     setUsers(data);
