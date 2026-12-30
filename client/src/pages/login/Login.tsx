@@ -30,13 +30,13 @@ const Login = () => {
             Sign in to continue to Users Panel
           </p>
           {error && <Alert variant="danger">{error}</Alert>}
-          <Form noValidate className="d-flex flex-column align-items-center" onSubmit={handleSubmit(onSubmit)}>
-            <Form.Control className="py-2" type="email" placeholder="E-mail" isInvalid={!!errors.email} required {...register("email", {
+          <Form noValidate className="d-flex flex-column align-items-start" onSubmit={handleSubmit(onSubmit)}>
+            <Form.Control className={`py-2 ${!errors.email && 'mb-3'}`} type="email" placeholder="E-mail" isInvalid={!!errors.email} required {...register("email", {
                 required: "E-mail is required",
                 pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid e-mail" },
               })} />
             {errors.email && <p className="text-danger small mt-1 mb-2">{errors.email.message}</p>}
-            <Form.Control className="py-2" type="password" placeholder="Password" isInvalid={!!errors.email} required {...register("password", {required: "Password is required"})} />
+            <Form.Control className={`py-2 ${!errors.email && 'mb-3'}`} type="password" placeholder="Password" isInvalid={!!errors.email} required {...register("password", {required: "Password is required"})} />
             {errors.password && <p className="text-danger small mt-1 mb-2">{errors.password.message}</p>}
             {loading ? (
               <div className="spinner-border text-primary" role="status">
