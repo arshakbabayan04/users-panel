@@ -3,7 +3,6 @@ import type { IUser } from "../types/user.types";
 import UsersTableItem from "./UsersTableItem";
 import type { TSetState } from "../types/user.types";
 import UsersToolBar from "./UsersToolBar";
-import { useHttp } from "../hooks/http.hook";
 
 type Props = {
   users: IUser[];

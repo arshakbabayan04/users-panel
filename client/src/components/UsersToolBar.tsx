@@ -1,7 +1,6 @@
 import { Lock, Unlock, Trash2, BroomSparkles } from "lucide-react";
 import { Button } from "react-bootstrap";
 import { useNavigate } from "react-router";
-import type { IUser } from "../types/user.types";
 
 type Props = {
   handleBlock: () => Promise<void>;
