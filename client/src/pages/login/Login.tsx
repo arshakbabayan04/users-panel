@@ -30,21 +30,12 @@ const Login = () => {
             Sign in to continue to Users Panel
           </p>
           {error && <Alert variant="danger">{error}</Alert>}
-          <Form className="d-flex flex-column align-items-center" onSubmit={handleSubmit(onSubmit)}>
-            <Form.Group className="mb-3" controlId="email">
-              <Form.Label>E-mail</Form.Label>
-              <Form.Control className="py-2"  type="email" {...register("email", {
+          <Form noValidate className="d-flex flex-column align-items-center" onSubmit={handleSubmit(onSubmit)}>
+            <Form.Control className="mb-3 py-2" type="email" placeholder="E-mail" isInvalid={!!errors.email} required {...register("email", {
                 required: "E-mail is required",
                 pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid e-mail" },
-              })} isInvalid={!!errors.email} required />
-              {errors.email && <p className="text-danger small mt-1 mb-0">{errors.email.message}</p>}
-            </Form.Group>
-            <Form.Group className="mb-4" controlId="password">
-              <Form.Label>Password</Form.Label>
-              <Form.Control className="py-2" type="password" {...register("password", {required: "Password is required"})} isInvalid={!!errors.password} required />
-              {errors.password && <p className="text-danger small mt-1 mb-0">{errors.password.message}</p>}
-            </Form.Group>
-            {errors.password && <p className="text-danger small mt-1 mb-0">{errors.password.message}</p>}
+              })} />
+            <Form.Control className="mb-3 py-2" type="password" placeholder="Password" isInvalid={!!errors.email} required {...register("password", {required: "Password is required"})} />
             {loading ? (
               <div className="spinner-border text-primary" role="status">
                 <span className="visually-hidden">Loading...</span>
