@@ -31,12 +31,12 @@ const Login = () => {
           </p>
           {error && <Alert variant="danger">{error}</Alert>}
           <Form className="d-flex flex-column align-items-center" onSubmit={handleSubmit(onSubmit)}>
-            <Form.Control className="mb-3 py-2" type="email" placeholder="E-mail" isInvalid={!!errors.email} required {...register("email", {
-                required: "E-mail is required",
-                pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid e-mail" },
-              })} />
+            <Form.Control className="mb-3 py-2" type="email" {...register("email", {
+              required: "E-mail is required",
+              pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid e-mail" },
+            })} isInvalid={!!errors.email} required/>
             {errors.email && <p className="text-danger small mt-1 mb-0">{errors.email.message}</p>}
-            <Form.Control className="mb-3 py-2" type="password" placeholder="Password" isInvalid={!!errors.password} required {...register("password", {required: "Password is required"})} />
+            <Form.Control className="mb-3 py-2" type="password" isInvalid={!!errors.password} required {...register("password", {required: "Password is required"})} />
             {errors.password && <p className="text-danger small mt-1 mb-0">{errors.password.message}</p>}
             {loading ? (
               <div className="spinner-border text-primary" role="status">
