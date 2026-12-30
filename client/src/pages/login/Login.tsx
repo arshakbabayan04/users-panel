@@ -6,7 +6,7 @@ import type { ILoginForm, ILoginResponse } from "../../types/auth.types";
 
 const Login = () => {
   const { register, handleSubmit, formState: { isSubmitting } } = useForm<ILoginForm>();
-  const { request, error } = useHttp();
+  const { request, error, loading } = useHttp();
   const navigate = useNavigate();
 
   const onSubmit = async (data: ILoginForm) => {
@@ -30,13 +30,17 @@ const Login = () => {
             Sign in to continue to Users Panel
           </p>
           {error && <Alert variant="danger">{error}</Alert>}
-          <Form onSubmit={handleSubmit(onSubmit)}>
+          <Form className="d-flex flex-column align-items-center" onSubmit={handleSubmit(onSubmit)}>
             <Form.Control className="mb-3 py-2" type="email" placeholder="E-mail" required {...register("email", {
                 required: "E-mail is required",
                 pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid e-mail" },
               })} />
             <Form.Control className="mb-3 py-2" type="password" placeholder="Password" required {...register("password", {required: "Password is required"})} />
-            <Button type="submit" className="w-100 py-2 " disabled={isSubmitting}>Sign in</Button>
+            {loading ? (
+              <div className="spinner-border text-primary" role="status">
+                <span className="visually-hidden">Loading...</span>
+              </div>
+            ): <Button type="submit" className="w-100 py-2 " disabled={isSubmitting}>Sign in</Button>}
           </Form>
           <p className="text-secondary text-center mt-4 mb-0">
             Don't have an account? <Link to="/register">Sign up</Link>

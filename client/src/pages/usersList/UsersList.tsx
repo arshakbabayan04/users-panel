@@ -7,7 +7,7 @@ import { useUsers } from "../../hooks/useUsers";
 const UsersList = () => {
   const [users, setUsers] = useState<IUser[]>([]);
   const [selectedUsersIds, setSelectedUsersIds] = useState<string[]>([]);
-  const {getUsers, blockUsers, unBlockUsers, deleteUsers, deleteUnverified} = useUsers()
+  const {getUsers, blockUsers, unBlockUsers, deleteUsers, deleteUnverified, loading} = useUsers()
 
   const handleBlock = async () => {
     if (!selectedUsersIds.length) return;
@@ -54,6 +54,7 @@ const UsersList = () => {
     <Container>
       <UsersTable 
         users={users} 
+        loading={loading}
         setSelectedUsersIds={setSelectedUsersIds} 
         selectedUsersIds={selectedUsersIds}
         handleBlock={handleBlock}

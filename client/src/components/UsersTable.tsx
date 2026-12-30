@@ -3,6 +3,7 @@ import type { IUser } from "../types/user.types";
 import UsersTableItem from "./UsersTableItem";
 import type { TSetState } from "../types/user.types";
 import UsersToolBar from "./UsersToolBar";
+import { useHttp } from "../hooks/http.hook";
 
 type Props = {
   users: IUser[];
@@ -12,6 +13,7 @@ type Props = {
   handleDelete: () => Promise<void>;
   handleDeleteUnverified: () => Promise<void>;
   setSelectedUsersIds: TSetState<string[]>;
+  loading: boolean
 };
 
 const UsersTable = ({
@@ -21,7 +23,8 @@ const UsersTable = ({
   handleBlock, 
   handleUnBlock, 
   handleDelete,
-  handleDeleteUnverified
+  handleDeleteUnverified,
+  loading
   }: Props) => {
 
   const handleCheckAll = () => {
@@ -50,34 +53,43 @@ const UsersTable = ({
             selectedUsersIds={selectedUsersIds}
           />
         <Card.Body className="p-4">
-          <div className="table-responsive">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th scope="col">
-                    <input 
-                      className="form-check-input" 
-                      type="checkbox"
-                      checked={users.length > 0 && users.every((user) => selectedUsersIds.includes(user.id))}
-                      onChange={handleCheckAll}
-                      style={{ cursor: "pointer" }}
-                  />
-                  </th>
-                  <th scope="col">Name</th>
-                  <th scope="col">Email</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Last login time</th>
-                </tr>
-              </thead>
-              <tbody>
-                {
-                  users && users.map((user) => (
-                    <UsersTableItem key={user.id} user={user} selectedUsersIds={selectedUsersIds} setSelectedUsersIds={setSelectedUsersIds}/>
-                  ))
-                }
-              </tbody>
-            </table>
-          </div>
+          {loading ? <div className="spinner-border text-primary ms" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div> : null}
+          {users ?
+            <div className="table-responsive">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th scope="col">
+                      <input 
+                        className="form-check-input" 
+                        type="checkbox"
+                        checked={users.length > 0 && users.every((user) => selectedUsersIds.includes(user.id))}
+                        onChange={handleCheckAll}
+                        style={{ cursor: "pointer" }}
+                    />
+                    </th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Last login time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    users && users.map((user) => (
+                      <UsersTableItem 
+                        key={user.id} 
+                        user={user} 
+                        selectedUsersIds={selectedUsersIds} 
+                        setSelectedUsersIds={setSelectedUsersIds}/>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+          : null}
         </Card.Body>
       </Card>
     </Container> 
